@@ -1,0 +1,14 @@
+# Rust build output
+/target
+
+# Local, untracked working material
+local-dev/
+.agentic-sdlc/
+
+# Game saves
+saves/
+
+# Editors
+.vscode/
+.idea/
+*.swp
