@@ -8,7 +8,7 @@ edition = "2024"
 rust-version = "1.98"
 license = "MIT OR Apache-2.0"
 authors = ["verocai-vrc"]
-repository = "https://github.com/verocai-vrc/DungeonMAIster"
+repository = "https://github.com/arthursousa-sh/DungeonMAIster"
 
 [workspace.dependencies]
 clap = { version = "4.6", features = ["derive"] }
