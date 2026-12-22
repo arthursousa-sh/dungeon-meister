@@ -37,6 +37,8 @@ pub enum DiceError {
     TooManyDice,
     #[error("more than 20 terms")]
     TooManyTerms,
+    #[error("advantage and disadvantage need exactly one d20")]
+    ModeNeedsOneD20,
 }
 
 impl DiceExpr {

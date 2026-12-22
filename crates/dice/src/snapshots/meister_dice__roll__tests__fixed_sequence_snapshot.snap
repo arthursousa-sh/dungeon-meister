@@ -1,0 +1,82 @@
+---
+source: crates/dice/src/roll.rs
+expression: rolls
+---
+[
+  {
+    "expr": "1d20+5",
+    "mode": "Normal",
+    "dice": [
+      18
+    ],
+    "dropped": null,
+    "modifier": 5,
+    "total": 23
+  },
+  {
+    "expr": "1d20+5",
+    "mode": "Advantage",
+    "dice": [
+      6
+    ],
+    "dropped": 5,
+    "modifier": 5,
+    "total": 11
+  },
+  {
+    "expr": "1d20+5",
+    "mode": "Disadvantage",
+    "dice": [
+      13
+    ],
+    "dropped": 19,
+    "modifier": 5,
+    "total": 18
+  },
+  {
+    "expr": "2d6+3",
+    "mode": "Normal",
+    "dice": [
+      3,
+      5
+    ],
+    "dropped": null,
+    "modifier": 3,
+    "total": 11
+  },
+  {
+    "expr": "3d4+3",
+    "mode": "Normal",
+    "dice": [
+      2,
+      1,
+      1
+    ],
+    "dropped": null,
+    "modifier": 3,
+    "total": 7
+  },
+  {
+    "expr": "1d8-1",
+    "mode": "Normal",
+    "dice": [
+      7
+    ],
+    "dropped": null,
+    "modifier": -1,
+    "total": 6
+  },
+  {
+    "expr": "4d6",
+    "mode": "Normal",
+    "dice": [
+      4,
+      3,
+      4,
+      5
+    ],
+    "dropped": null,
+    "modifier": 0,
+    "total": 16
+  }
+]
