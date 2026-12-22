@@ -370,7 +370,7 @@ As versões seguintes ampliam conteúdo, setting e modos de jogo, sem alterar o 
 4. **Formatos:** TOML para conteúdo escrito à mão, JSON Lines para saves e logs, JSON original do 5e-database para o SRD.
 5. **Orçamento de XP:** tabela do SRD 5.2.1 (ver Cadeia de geração).
 6. **Interface:** console de texto, com grid em ASCII a partir da Sprint 2, nos submarcos 1 a 3; TUI com ratatui no submarco 4. O console permanece como ferramenta de depuração.
-7. **Simulação:** a versão sem interface (`meister sim`) chega na Sprint 4, junto da IA tática; a operação pela TUI chega no submarco 4.
+7. **Simulação:** a versão completa sem interface (`meister sim`, com estatísticas e calibração) chega na Sprint 4, junto da IA tática; a operação pela TUI chega no submarco 4. *(revisto em 21/12/2026)* uma versão básica (laço de seeds com contagem de vitórias) chega já no DM-7, na Sprint 1, como teste de regressão.
 8. **Determinismo:** ChaCha8 com um fluxo por subsistema (regras, IA, oráculo, mundo); a conversão para dN é implementada no projeto, para não depender de mudanças entre versões do `rand`.
 9. **Log:** o resolvedor produz eventos e uma única função aplica cada evento ao estado; carregar um save é refazer o fold, sem rolar dados.
 10. **IA tática:** recebe apenas uma visão observada montada a partir do log, nunca o estado completo.
@@ -380,7 +380,7 @@ As versões seguintes ampliam conteúdo, setting e modos de jogo, sem alterar o 
 - **Sprint 2:** regra de inclusão de células nos gabaritos de área; se Esconder e atacante não visto entram na 2.0 (relevante para o Nimble Escape do goblin).
 - **Sprint 3:** Sculpt Spells (Escola de Evocação, nível 2 do mago) protege aliados da Fireball e reduz o risco de fogo amigo; Hold Person só afeta humanoides, e a IA precisa respeitar isso.
 - **Sprint 5:** autoria da one-shot.
-- **Sprint 7:** nome, autor e licença do oráculo brasileiro (Risdan); licença das tabelas Ironsworn no Datasworn.
+- **Sprint 6:** nome, autor e licença do oráculo brasileiro (Risdan); licença das tabelas Ironsworn no Datasworn.
 - **Sprint 8:** pontos de vida ao subir de nível (média fixa ou rolagem).
 - **Sprint 9:** i18n com mapa próprio ou Fluent, quando entrar o português.
 - **4.0:** revisão humana ou revisor por IA no pipeline de conversão de módulos.
