@@ -1,8 +1,12 @@
 # Rust build output
 /target
 
-# Local, untracked working material
-local-dev/
+# Local, untracked working material. Only the ticket specs (DM-N.md) are versioned;
+# plans and review logs next to them stay local.
+local-dev/*
+!local-dev/tickets/
+local-dev/tickets/*/*
+!local-dev/tickets/*/DM-*.md
 .agentic-sdlc/
 
 # Game saves
