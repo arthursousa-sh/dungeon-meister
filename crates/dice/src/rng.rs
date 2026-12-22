@@ -75,6 +75,23 @@ pub struct RngState {
     pub word_pos: [u128; 4],
 }
 
+/// Rolls one die with `sides` faces, from 1 to `sides`, without modulo bias.
+///
+/// # Panics
+///
+/// If `sides` is 0.
+pub fn roll_die(rng: &mut impl Rng, sides: u32) -> u32 {
+    assert!(sides > 0, "a die needs at least one side");
+    // Largest multiple of `sides` that fits in u32: values at or above it would bias `% sides`.
+    let zone = (u32::MAX / sides) * sides;
+    loop {
+        let x = rng.next_u32();
+        if x < zone {
+            return x % sides + 1;
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -149,5 +166,62 @@ mod tests {
         firsts.sort_unstable();
         firsts.dedup();
         assert_eq!(firsts.len(), 4);
+    }
+
+    /// Returns a fixed list of values and panics if asked for more.
+    struct FakeRng(std::vec::IntoIter<u32>);
+
+    impl rand_chacha::rand_core::TryRng for FakeRng {
+        type Error = std::convert::Infallible;
+        fn try_next_u32(&mut self) -> Result<u32, Self::Error> {
+            Ok(self.0.next().expect("fake rng ran out of values"))
+        }
+        fn try_next_u64(&mut self) -> Result<u64, Self::Error> {
+            unreachable!("roll_die only uses next_u32")
+        }
+        fn try_fill_bytes(&mut self, _: &mut [u8]) -> Result<(), Self::Error> {
+            unreachable!("roll_die only uses next_u32")
+        }
+    }
+
+    fn fake(values: &[u32]) -> FakeRng {
+        FakeRng(values.to_vec().into_iter())
+    }
+
+    proptest! {
+        #[test]
+        fn die_stays_in_range(seed: u64, sides in 1u32..=1000) {
+            let mut rng = DiceRng::new(Seed(seed));
+            for _ in 0..64 {
+                let value = roll_die(rng.stream(Stream::Rules), sides);
+                prop_assert!((1..=sides).contains(&value));
+            }
+        }
+    }
+
+    #[test]
+    fn rejects_values_in_the_biased_zone() {
+        // For a d6 the zone is 4_294_967_292: that value and above would favour 1 to 4.
+        assert_eq!(roll_die(&mut fake(&[4_294_967_292, 5]), 6), 6);
+    }
+
+    #[test]
+    fn accepts_the_last_value_below_the_zone() {
+        assert_eq!(
+            roll_die(&mut fake(&[4_294_967_291]), 6),
+            4_294_967_291 % 6 + 1
+        );
+    }
+
+    #[test]
+    fn one_sided_die_is_always_one() {
+        let mut rng = DiceRng::new(Seed(3));
+        assert!((0..32).all(|_| roll_die(rng.stream(Stream::Rules), 1) == 1));
+    }
+
+    #[test]
+    #[should_panic(expected = "a die needs at least one side")]
+    fn zero_sides_panics() {
+        roll_die(&mut fake(&[1]), 0);
     }
 }

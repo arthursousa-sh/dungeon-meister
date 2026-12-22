@@ -3,4 +3,4 @@
 mod rng;
 
 pub use rand_chacha::rand_core::Rng;
-pub use rng::{DiceRng, RngState, Seed, Stream};
+pub use rng::{DiceRng, RngState, Seed, Stream, roll_die};
