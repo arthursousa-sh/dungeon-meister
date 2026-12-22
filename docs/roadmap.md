@@ -26,8 +26,8 @@ Cada sprint entrega algo jogável ou executável e testável. Os tickets `DM-N` 
 **S1**
 - DM-4 `meister-srd`: vendorizar o 5e-database, tipos espelho só dos arquivos usados, conversão em código do goblin e do equipamento para os tipos do motor (TOML escrito à mão só para o que o JSON não traz), ficha do guerreiro nv. 2 em TOML.
 - DM-5 Núcleo de combate: criaturas, iniciativa, turnos, economia de ações, ataque, dano, morte, Second Wind, Action Surge, `prompt()`/`submit()` com pilha derivada, opções válidas.
-- DM-6 `meister-game` e `meister-tactics`: envelope de eventos, save JSONL versionado, load por fold, replay, controladores humano, IA simples e roteiro.
-- DM-7 `meister-narration` e console: `meister console --seed N --vs goblin:3`, `meister replay`, cenário com insta, e `meister sim --seeds N` básico (laço de seeds com contagem de vitórias, só como teste de regressão).
+- DM-6 `meister-game`: envelope de eventos, save JSONL versionado, load por fold, replay, controladores humano, IA simples e roteiro (módulo `controllers`).
+- DM-7 Console e narração em texto fixo (módulo `narration` de `meister-game`, com a trait pronta para o Ollama): `meister console --seed N --vs goblin:3`, `meister replay`, cenário com insta, e `meister sim --seeds N` básico (laço de seeds com contagem de vitórias, só como teste de regressão).
 
 **S2**
 - DM-8 Geometria: células, distância configurável, terreno, alcance, linha de visão, cobertura, mapa ASCII.
@@ -40,7 +40,7 @@ Cada sprint entrega algo jogável ou executável e testável. Os tickets `DM-N` 
 - DM-13 Mago: conjuração, espaços, as 6 magias em TOML, Shield como reação, construtor nv. 1 a 5.
 
 **S4**
-- DM-14 `ObservedView` e núcleo de utilidade com ruído pela seed e detalhamento das notas, incluindo a probabilidade de acerto (d20 + bônus ≥ alvo, por modo, com 1 e 20 naturais).
+- DM-14 Nasce o crate `meister-tactics` (a fronteira de crate faz o compilador garantir que a IA só enxerga a `ObservedView`): `ObservedView` e núcleo de utilidade com ruído pela seed e detalhamento das notas, incluindo a probabilidade de acerto (d20 + bônus ≥ alvo, por modo, com 1 e 20 naturais).
 - DM-15 Perfis dos 5 monstros e do mago aliado, moral, coordenação de grupo.
 - DM-16 `meister sim` completo com a IA tática: estatísticas, calibração dos pesos e testes estatísticos.
 

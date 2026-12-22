@@ -60,7 +60,7 @@ Rust foi escolhido por afinidade e interesse de aprendizado, por ser também a l
 
 1. **Crate de regras.** Núcleo puro, sem entrada e saída nem IA: fichas, dados, checagens, combate e turnos.
 2. **Crate de conteúdo.** Formato do módulo (locais, NPCs, conhecimento e gatilhos), serializado com serde em TOML ou RON para facilitar a leitura e a edição manual.
-3. **Crate de narração.** Uma trait implementável por um adaptador do Ollama, por um narrador de texto fixo ou por nenhum narrador, de modo que o jogo funcione mesmo sem IA.
+3. **Crate de narração.** Uma trait implementável por um adaptador do Ollama, por um narrador de texto fixo ou por nenhum narrador, de modo que o jogo funcione mesmo sem IA. *(revisto em 21/12/2026)* até o adaptador do Ollama chegar (4.0), a trait e o narrador fixo ficam como módulo `narration` de `meister-game`; vira crate quando houver o segundo uso.
 4. **Interface.** Definida por último, no formato mais adequado.
 
 O motor de regras, por ser uma biblioteca pura, pode ser testado integralmente com testes automatizados, sem nenhum modelo em execução.
@@ -366,7 +366,7 @@ As versões seguintes ampliam conteúdo, setting e modos de jogo, sem alterar o 
 
 1. **Repositório:** *(revisto em 21/12/2026)* repo novo, `arthursousa-sh/dungeon-meister`, só com o histórico da 2.0. O Python fica no repo antigo `arthursousa-sh/DungeonMAIster` (arquivado), tag `v1.0.0` em `3e2296c`. Na decisão original de 09/11 era o mesmo repo, com tag.
 2. **Processo:** agentic-sdlc, com tickets `DM-N` locais. *(revisto em 21/12/2026)* commit direto na `main` enquanto o Arthur for o único autor, com CI verde; na decisão original era um PR por ticket.
-3. **Crates:** arquitetura por domínio, com crates `meister-*` criados sob demanda (`dice`, `rules`, `srd`, `game`, `tactics`, `narration`, `content`, `oracle` e o binário `meister`). O oráculo é um crate puro, e a cadeia de encontro fica em `meister-game`.
+3. **Crates:** arquitetura por domínio, com crates `meister-*` criados sob demanda (`dice`, `rules`, `srd`, `game`, `tactics`, `narration`, `content`, `oracle` e o binário `meister`). O oráculo é um crate puro, e a cadeia de encontro fica em `meister-game`. *(revisto em 21/12/2026)* `tactics` nasce como crate na S4 (DM-14), com a IA por utilidade e a `ObservedView`; `narration` começa como módulo de `game`; na S1 os controladores simples e a narração em texto fixo ficam em `meister-game`, o que poupa 2 crates até a S4.
 4. **Formatos:** TOML para conteúdo escrito à mão, JSON Lines para saves e logs, JSON original do 5e-database para o SRD.
 5. **Orçamento de XP:** tabela do SRD 5.2.1 (ver Cadeia de geração).
 6. **Interface:** console de texto, com grid em ASCII a partir da Sprint 2, nos submarcos 1 a 3; TUI com ratatui no submarco 4. O console permanece como ferramenta de depuração.
