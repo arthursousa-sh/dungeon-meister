@@ -31,11 +31,13 @@ pub enum DiceError {
     InvalidTerm(String),
     #[error("cannot subtract dice term {0:?}")]
     SubtractedDice(String),
-    #[error("term {0:?} out of range: 1 to 100 dice, 1 to 1000 sides, constants up to 1000")]
+    #[error(
+        "term {0:?} out of range: 1 to {MAX_DICE} dice, 1 to {MAX_SIDES} sides, constants up to {MAX_CONSTANT}"
+    )]
     OutOfRange(String),
-    #[error("more than 100 dice in total")]
+    #[error("more than {MAX_DICE} dice in total")]
     TooManyDice,
-    #[error("more than 20 terms")]
+    #[error("more than {MAX_TERMS} terms")]
     TooManyTerms,
     #[error("advantage and disadvantage need exactly one d20")]
     ModeNeedsOneD20,

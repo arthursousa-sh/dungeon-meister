@@ -20,7 +20,7 @@ pub enum Stream {
 }
 
 impl Stream {
-    pub const ALL: [Stream; 4] = [
+    const ALL: [Stream; 4] = [
         Stream::Rules,
         Stream::Tactics,
         Stream::Oracle,
