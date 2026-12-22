@@ -10,6 +10,7 @@ repository.workspace = true
 [dependencies]
 rand_chacha.workspace = true
 serde.workspace = true
+thiserror.workspace = true
 
 [dev-dependencies]
 proptest.workspace = true
