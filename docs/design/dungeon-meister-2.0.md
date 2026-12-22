@@ -338,7 +338,7 @@ A 2.0 é dividida em quatro submarcos, cada um jogável e testável isoladamente
 
 ## Processo de implementação
 
-Este documento é o handoff para os agentes de IA. O processo adotado é o **agentic-sdlc**: cada sprint do roadmap (`docs/roadmap.md`) se divide em tickets `DM-N`, e cada ticket segue o fluxo `/sdlc-start` → planejamento → geração de tarefas → revisão do plano → implementação com TDD → revisão do código → commits, com um PR por ticket e aprovação humana a cada portão.
+Este documento é o handoff para os agentes de IA. O processo adotado é o **agentic-sdlc**: cada sprint do roadmap (`docs/roadmap.md`) se divide em tickets `DM-N`, e cada ticket segue o fluxo `/sdlc-start` → planejamento → geração de tarefas → revisão do plano → implementação com TDD → revisão do código → commits, com commit direto na `main` (CI verde) e aprovação humana a cada portão do fluxo.
 
 - Os tickets ficam em `local-dev/tickets/DM-N/DM-N.md` (local, fora do git). O roadmap é versionado.
 - Todo ticket termina com **Pontos de estudo**, ligando o código à seção "Estudo do autor".
@@ -364,8 +364,8 @@ As versões seguintes ampliam conteúdo, setting e modos de jogo, sem alterar o 
 
 ## Registro de decisões (planejamento de 2026-11-09)
 
-1. **Repositório:** mesmo repositório, com a tag `v1.0.0` marcando o último estado em Python (`3e2296c`). A `main` da 2.0 remove o Python e os binários, sem reescrever o histórico.
-2. **Processo:** agentic-sdlc, com tickets `DM-N` locais e um PR por ticket.
+1. **Repositório:** *(revisto em 21/12/2026)* repo novo, `arthursousa-sh/dungeon-meister`, só com o histórico da 2.0. O Python fica no repo antigo `arthursousa-sh/DungeonMAIster` (arquivado), tag `v1.0.0` em `3e2296c`. Na decisão original de 09/11 era o mesmo repo, com tag.
+2. **Processo:** agentic-sdlc, com tickets `DM-N` locais. *(revisto em 21/12/2026)* commit direto na `main` enquanto o Arthur for o único autor, com CI verde; na decisão original era um PR por ticket.
 3. **Crates:** arquitetura por domínio, com crates `meister-*` criados sob demanda (`dice`, `rules`, `srd`, `game`, `tactics`, `narration`, `content`, `oracle` e o binário `meister`). O oráculo é um crate puro, e a cadeia de encontro fica em `meister-game`.
 4. **Formatos:** TOML para conteúdo escrito à mão, JSON Lines para saves e logs, JSON original do 5e-database para o SRD.
 5. **Orçamento de XP:** tabela do SRD 5.2.1 (ver Cadeia de geração).

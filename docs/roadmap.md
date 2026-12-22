@@ -20,11 +20,11 @@ Cada sprint entrega algo jogável ou executável e testável. Os tickets `DM-N` 
 
 **S0**
 - DM-1 Repositório 2.0: tag `v1.0.0`, remoção do Python, workspace Cargo, licenças, CI.
-- DM-2 `meister-dice`: RNG com seed e fluxos, expressões de dados, probabilidades, `meister roll`.
+- DM-2 `meister-dice`: RNG com seed e fluxos, expressões de dados, vantagem e desvantagem, `meister roll`.
 - DM-3 Fundamentos de `meister-rules`: atributos, perícias, CDs, checagens, `meister check`.
 
 **S1**
-- DM-4 `meister-srd`: vendorizar o 5e-database, tipos espelho, conversão do goblin e do equipamento, ficha do guerreiro nv. 2 em TOML.
+- DM-4 `meister-srd`: vendorizar o 5e-database, tipos espelho só dos arquivos usados, conversão em código do goblin e do equipamento para os tipos do motor (TOML escrito à mão só para o que o JSON não traz), ficha do guerreiro nv. 2 em TOML.
 - DM-5 Núcleo de combate: criaturas, iniciativa, turnos, economia de ações, ataque, dano, morte, Second Wind, Action Surge, `prompt()`/`submit()` com pilha derivada, opções válidas.
 - DM-6 `meister-game` e `meister-tactics`: envelope de eventos, save JSONL versionado, load por fold, replay, controladores humano, IA simples e roteiro.
 - DM-7 `meister-narration` e console: `meister console --seed N --vs goblin:3`, `meister replay`, cenário com insta.
@@ -40,7 +40,7 @@ Cada sprint entrega algo jogável ou executável e testável. Os tickets `DM-N` 
 - DM-13 Mago: conjuração, espaços, as 6 magias em TOML, Shield como reação, construtor nv. 1 a 5.
 
 **S4**
-- DM-14 `ObservedView` e núcleo de utilidade com ruído pela seed e detalhamento das notas.
+- DM-14 `ObservedView` e núcleo de utilidade com ruído pela seed e detalhamento das notas, incluindo a probabilidade de acerto (d20 + bônus ≥ alvo, por modo, com 1 e 20 naturais).
 - DM-15 Perfis dos 5 monstros e do mago aliado, moral, coordenação de grupo.
 - DM-16 `meister sim` e testes estatísticos.
 
@@ -56,7 +56,7 @@ Cada sprint entrega algo jogável ou executável e testável. Os tickets `DM-N` 
 
 **S7**
 - DM-23 `meister-oracle`: sim/não, eventos aleatórios, pares de significado, tensão.
-- DM-24 Cadeia completa (encontro, dificuldade, orçamento, monstros, loot, combate).
+- DM-24 Cadeia completa (encontro, dificuldade, orçamento, monstros, loot, combate), com a tabela "XP Budget per Character" do SRD 5.2.1 transcrita para TOML e testada (o 5e-database 5.1 não a traz).
 
 **S8**
 - DM-25 XP por combate, marcos e descoberta.
