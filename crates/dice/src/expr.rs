@@ -266,7 +266,9 @@ mod tests {
     fn rejects_too_many_dice_and_terms() {
         assert_eq!(err("60d6+50d6"), DiceError::TooManyDice);
         assert_eq!(err(&["1"; 21].join("+")), DiceError::TooManyTerms);
-        assert!("100d6".parse::<DiceExpr>().is_ok());
+        for input in ["100d6", "1d1000", "1d6+1000", "1d6-1000"] {
+            assert!(input.parse::<DiceExpr>().is_ok(), "{input}");
+        }
         assert!(["1"; 20].join("+").parse::<DiceExpr>().is_ok());
     }
 

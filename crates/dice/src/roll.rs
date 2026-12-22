@@ -140,10 +140,13 @@ mod tests {
             let adv = roll(seed, "1d20+5", RollMode::Advantage);
             let dropped = adv.dropped.unwrap();
             prop_assert!(adv.dice[0] >= dropped && (1..=20).contains(&dropped));
+            prop_assert!((1..=20).contains(&adv.dice[0]));
             prop_assert_eq!(adv.total, adv.dice[0] as i32 + 5);
 
             let dis = roll(seed, "1d20+5", RollMode::Disadvantage);
-            prop_assert!(dis.dice[0] <= dis.dropped.unwrap());
+            let dropped = dis.dropped.unwrap();
+            prop_assert!(dis.dice[0] <= dropped && (1..=20).contains(&dis.dice[0]));
+            prop_assert_eq!(dis.total, dis.dice[0] as i32 + 5);
         }
     }
 

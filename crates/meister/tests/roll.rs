@@ -45,6 +45,17 @@ fn advantage_flag() {
 }
 
 #[test]
+fn disadvantage_flag() {
+    let output = meister(&["roll", "1d20+5", "--seed", "7", "--dis"]);
+    assert!(output.status.success());
+    let roll_line = stdout(&output).lines().nth(1).unwrap().to_owned();
+    assert!(
+        roll_line.starts_with("1d20+5 with disadvantage: ["),
+        "{roll_line}"
+    );
+}
+
+#[test]
 fn invalid_expression_fails() {
     let output = meister(&["roll", "2d6x"]);
     assert_eq!(output.status.code(), Some(2));
