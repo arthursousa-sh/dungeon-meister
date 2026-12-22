@@ -9,6 +9,7 @@ repository.workspace = true
 
 [dependencies]
 clap.workspace = true
+meister-dice.workspace = true
 
 [lints]
 workspace = true
