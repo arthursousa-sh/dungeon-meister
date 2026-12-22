@@ -184,8 +184,8 @@ mod tests {
         }
     }
 
-    fn fake(values: &[u32]) -> FakeRng {
-        FakeRng(values.to_vec().into_iter())
+    fn fake(values: Vec<u32>) -> FakeRng {
+        FakeRng(values.into_iter())
     }
 
     proptest! {
@@ -202,13 +202,13 @@ mod tests {
     #[test]
     fn rejects_values_in_the_biased_zone() {
         // For a d6 the zone is 4_294_967_292: that value and above would favour 1 to 4.
-        assert_eq!(roll_die(&mut fake(&[4_294_967_292, 5]), 6), 6);
+        assert_eq!(roll_die(&mut fake(vec![4_294_967_292, 5]), 6), 6);
     }
 
     #[test]
     fn accepts_the_last_value_below_the_zone() {
         assert_eq!(
-            roll_die(&mut fake(&[4_294_967_291]), 6),
+            roll_die(&mut fake(vec![4_294_967_291]), 6),
             4_294_967_291 % 6 + 1
         );
     }
@@ -222,6 +222,6 @@ mod tests {
     #[test]
     #[should_panic(expected = "a die needs at least one side")]
     fn zero_sides_panics() {
-        roll_die(&mut fake(&[1]), 0);
+        roll_die(&mut fake(vec![1]), 0);
     }
 }
